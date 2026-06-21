@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — After Fall: Detective Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0c0a;
+      --surface:  #141210;
+      --border:   #2a2318;
+      --gold:     #c9a84c;
+      --gold-dim: #7a6228;
+      --blood:    #8b1a1a;
+      --text:     #d4c9b4;
+      --muted:    #7a7060;
+      --heading:  #e8dfc8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--blood), var(--gold), var(--blood), transparent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Special Elite', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      border: 1px solid var(--gold-dim);
+      padding: 4px 14px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-family: 'Special Elite', serif;
+      font-size: clamp(22px, 5vw, 34px);
+      color: var(--heading);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header .app-name {
+      font-family: 'Special Elite', serif;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blood);
+      padding: 24px 28px;
+      margin-bottom: 56px;
+    }
+
+    .toc-title {
+      font-family: 'Special Elite', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .toc ol {
+      padding-left: 18px;
+      counter-reset: toc;
+      list-style: none;
+    }
+
+    .toc ol li {
+      counter-increment: toc;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toc ol li::before {
+      content: counter(toc, upper-roman) '. ';
+      color: var(--blood);
+      font-family: 'Special Elite', serif;
+      margin-right: 6px;
+    }
+
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--gold); }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-label {
+      font-family: 'Special Elite', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--blood);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Special Elite', serif;
+      font-size: 20px;
+      color: var(--heading);
+      font-weight: 400;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { margin-bottom: 14px; }
+
+    ul {
+      padding-left: 0;
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    ul li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold-dim);
+      font-size: 10px;
+      top: 4px;
+    }
+
+    /* ── Service cards ── */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      position: relative;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--blood), transparent);
+    }
+
+    .service-card .svc-name {
+      font-family: 'Special Elite', serif;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ── Highlight block ── */
+    .highlight {
+      background: var(--surface);
+      border-left: 3px solid var(--gold-dim);
+      padding: 18px 22px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* ── Contact ── */
+    .contact-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--blood);
+      padding: 28px 32px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .contact-block .contact-label {
+      font-family: 'Special Elite', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-block a {
+      font-family: 'Special Elite', serif;
+      font-size: 16px;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .contact-block a:hover {
+      color: var(--heading);
+      text-decoration: underline;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--gold-dim);
+      font-family: 'Special Elite', serif;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Legal Document</div>
+    <h1>Privacy Policy</h1>
+    <p class="app-name">After Fall: Detective Story</p>
+    <p class="meta">Effective Date: June 21, 2026 &nbsp;·&nbsp; Developer: Infinite Realm &nbsp;·&nbsp; com.infiniterealm.afterfall</p>
+  </header>
+
+  <div class="container">
+
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Case Index</p>
+      <ol>
+        <li><a href="#s1">Information We Collect</a></li>
+        <li><a href="#s2">How We Use Your Information</a></li>
+        <li><a href="#s3">Third-Party Services</a></li>
+        <li><a href="#s4">Data Sharing and Sale</a></li>
+        <li><a href="#s5">Data Retention</a></li>
+        <li><a href="#s6">Your Rights and Choices</a></li>
+        <li><a href="#s7">Children's Privacy</a></li>
+        <li><a href="#s8">Security</a></li>
+        <li><a href="#s9">Changes to This Policy</a></li>
+        <li><a href="#s10">Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <div class="highlight">
+      This Privacy Policy describes how Infinite Realm ("we", "us", or "our") collects, uses, and handles information when you play <strong>After Fall: Detective Story</strong> on Android or iOS. By using the app, you agree to the practices described below.
+    </div>
+
+    <!-- 1 -->
+    <section id="s1">
+      <p class="section-label">File I</p>
+      <h2>Information We Collect</h2>
+
+      <p>We collect only what is needed to operate the app and improve your experience. This may include:</p>
+
+      <ul>
+        <li><strong>Account information</strong> — email address, display name, and authentication identifiers created when you sign in with Google or Apple.</li>
+        <li><strong>Gameplay data</strong> — case progress, completed chapters, unlocked evidence, and in-app choices needed to save and sync your progress across devices.</li>
+        <li><strong>Device information</strong> — device model, operating system version, and unique device identifiers used for compatibility and crash reporting.</li>
+        <li><strong>Push notification token</strong> — a device token generated by Firebase Cloud Messaging (FCM) to deliver in-app notifications. You may disable notifications at any time through your device settings.</li>
+        <li><strong>Analytics events</strong> — anonymized usage signals (screens visited, features used, session length) to understand how the app is used and improve stability.</li>
+        <li><strong>Support communications</strong> — messages you send us through email or in-app contact forms, including any device details you choose to share.</li>
+      </ul>
+
+      <p>We do not collect precise location data, payment card information, or any biometric data.</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <p class="section-label">File II</p>
+      <h2>How We Use Your Information</h2>
+
+      <ul>
+        <li>Authenticate your account and protect it from unauthorized access.</li>
+        <li>Save and restore your gameplay progress across devices through cloud sync.</li>
+        <li>Send push notifications about new case content, updates, or important app notices.</li>
+        <li>Diagnose crashes, fix bugs, and improve app stability and performance.</li>
+        <li>Respond to support requests and technical questions.</li>
+        <li>Comply with applicable laws and enforce our Terms of Service.</li>
+      </ul>
+
+      <p>We do not use your information for targeted advertising or behavioral profiling.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <p class="section-label">File III</p>
+      <h2>Third-Party Services</h2>
+
+      <p>The app integrates the following trusted service providers. Each operates under their own privacy policy:</p>
+
+      <div class="services">
+        <div class="service-card">
+          <p class="svc-name">Firebase (Google)</p>
+          <p>Authentication, crash reporting, cloud messaging, and analytics. Google Privacy Policy applies.</p>
+        </div>
+        <div class="service-card">
+          <p class="svc-name">Supabase</p>
+          <p>Cloud database used to store gameplay progress and account-linked data. Supabase Privacy Policy applies.</p>
+        </div>
+        <div class="service-card">
+          <p class="svc-name">Google Sign-In</p>
+          <p>Optional sign-in method. Google may process your Google account information per their Privacy Policy.</p>
+        </div>
+        <div class="service-card">
+          <p class="svc-name">Sign in with Apple</p>
+          <p>Optional sign-in method for iOS users. Apple processes the sign-in per their Privacy Policy.</p>
+        </div>
+      </div>
+
+      <p>We do not control these third parties and encourage you to review their privacy policies.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <p class="section-label">File IV</p>
+      <h2>Data Sharing and Sale</h2>
+
+      <div class="highlight">
+        We do not sell, rent, or trade your personal information to any third party.
+      </div>
+
+      <p>We may share data only in the following limited circumstances:</p>
+
+      <ul>
+        <li><strong>Service providers</strong> — with companies listed in Section III that help us operate the app, under strict data processing agreements.</li>
+        <li><strong>Legal obligations</strong> — if required by law, court order, or to protect the rights, property, or safety of our users or the public.</li>
+        <li><strong>Business transfer</strong> — in the event of a merger, acquisition, or asset sale, user data may be transferred, and you will be notified via this policy or in-app notice.</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <p class="section-label">File V</p>
+      <h2>Data Retention</h2>
+
+      <p>We retain your account and gameplay data for as long as your account is active or as needed to provide the service. If you delete your account, we will delete or anonymize your data within a reasonable period, except where retention is required by law or legitimate business need (such as fraud prevention).</p>
+
+      <p>Analytics data is retained in aggregated, anonymized form and is not linked to individual accounts after processing.</p>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <p class="section-label">File VI</p>
+      <h2>Your Rights and Choices</h2>
+
+      <ul>
+        <li><strong>Access</strong> — you may request a summary of the personal data we hold about you.</li>
+        <li><strong>Correction</strong> — you may ask us to correct inaccurate data associated with your account.</li>
+        <li><strong>Deletion</strong> — you may request deletion of your account and associated data by contacting us at the address below. We will process deletion requests within 30 days.</li>
+        <li><strong>Notifications</strong> — you can disable push notifications at any time through your device's notification settings.</li>
+        <li><strong>Account sign-out</strong> — you may sign out of your account through the app's settings at any time.</li>
+      </ul>
+
+      <p>Residents of the European Economic Area (EEA), California, and other jurisdictions with specific data rights may have additional rights under applicable law. Contact us to exercise any of these rights.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <p class="section-label">File VII</p>
+      <h2>Children's Privacy</h2>
+
+      <p>After Fall: Detective Story contains dark thriller content and is not directed at children under the age of 13 (or 16 in the EEA). We do not knowingly collect personal information from children under these ages.</p>
+
+      <p>If you believe a child has provided us with personal information, please contact us immediately and we will take steps to delete that information.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <p class="section-label">File VIII</p>
+      <h2>Security</h2>
+
+      <p>We implement industry-standard security measures including encrypted connections (TLS/HTTPS), access controls, and authentication requirements to protect your information. However, no method of electronic transmission or storage is 100% secure. While we strive to protect your data, we cannot guarantee absolute security.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <p class="section-label">File IX</p>
+      <h2>Changes to This Policy</h2>
+
+      <p>We may update this Privacy Policy from time to time to reflect changes in the app, our practices, or applicable law. When we make material changes, we will update the effective date at the top of this page and, where appropriate, notify you through the app or by email.</p>
+
+      <p>Your continued use of the app after changes become effective constitutes acceptance of the revised policy.</p>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <p class="section-label">File X</p>
+      <h2>Contact Us</h2>
+
+      <p>For privacy questions, data requests, or account deletion, please contact us:</p>
+
+      <div class="contact-block">
+        <p class="contact-label">Infinite Realm — Privacy Contact</p>
+        <a href="mailto:oureasygame@gmail.com">ousamaaboukhalil@gmail.com</a>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">
+        We aim to respond to all privacy inquiries within 14 business days.
+      </p>
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2026 <span>Infinite Realm</span> &nbsp;·&nbsp; After Fall: Detective Story &nbsp;·&nbsp; com.infiniterealm.afterfall
+  </footer>
+
+</body>
+</html>
